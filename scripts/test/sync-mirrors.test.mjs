@@ -19,14 +19,14 @@ test('buildSyncPlan builds check and dry-run push commands for all 4 remotes', (
 		assert.ok(task.url.startsWith('git@'));
 	}
 
-	const pushPlan = buildSyncPlan(config, parseMirrorArgs(['--dry-run', '--tags', '--only', 'runpm']), '/tmp/ws/runpm-patch');
+	const pushPlan = buildSyncPlan(config, parseMirrorArgs(['--dry-run', '--tag', 'v12.29.0-runpm.1', '--only', 'runpm']), '/tmp/ws/runpm-patch');
 	assert.equal(pushPlan.length, 2);
 	assert.deepEqual(pushPlan[0].args, [
 		'push',
 		'--dry-run',
 		'git@github.com:vibevm/runpm.git',
 		'refs/heads/main:refs/heads/main',
-		'--tags'
+		'refs/tags/v12.29.0-runpm.1:refs/tags/v12.29.0-runpm.1'
 	]);
 });
 

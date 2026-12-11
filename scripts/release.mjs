@@ -90,7 +90,8 @@ function main() {
 	if (!skipPush) {
 		runStep('Sync GitHub and GitVerse mirrors', process.execPath, [
 			join(THIS_DIR, 'sync-mirrors.mjs'),
-			'--tags',
+			'--tag',
+			tag,
 			...(dryRun ? ['--dry-run'] : [])
 		]);
 	}

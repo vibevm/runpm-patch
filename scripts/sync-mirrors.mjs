@@ -4,7 +4,7 @@
 // SSH mirrors defined in mirrors.json.
 //
 // Usage:
-//   node scripts/sync-mirrors.mjs [--check] [--dry-run] [--only runpm|runpm-patch] [--ref <branch>] [--tags]
+//   node scripts/sync-mirrors.mjs [--check] [--dry-run] [--only runpm|runpm-patch] [--ref <branch>] [--tag <tag>]
 
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -26,7 +26,7 @@ export function loadMirrorConfig(configPath = DEFAULT_CONFIG) {
 export function parseMirrorArgs(argv) {
 	let check = false;
 	let dryRun = false;
-	let tags = false;
+	let tag = null;
 	let only = null;
 	let ref = null;
 	let configPath = DEFAULT_CONFIG;
@@ -34,7 +34,7 @@ export function parseMirrorArgs(argv) {
 		const arg = argv[i];
 		if (arg === '--check') check = true;
 		else if (arg === '--dry-run') dryRun = true;
-		else if (arg === '--tags') tags = true;
+		else if (arg === '--tag' && i + 1 < argv.length) tag = argv[++i];
 		else if (arg === '--only' && i + 1 < argv.length) only = argv[++i];
 		else if (arg === '--ref' && i + 1 < argv.length) ref = argv[++i];
 		else if (arg === '--config' && i + 1 < argv.length) configPath = resolve(argv[++i]);
@@ -44,7 +44,7 @@ export function parseMirrorArgs(argv) {
 			throw new Error(`Unknown argument: ${arg}`);
 		}
 	}
-	return { help: false, check, dryRun, tags, only, ref, configPath };
+	return { help: false, check, dryRun, tag, only, ref, configPath };
 }
 
 export function buildSyncPlan(config, options, baseDir = PATCHSET_ROOT) {
@@ -68,7 +68,7 @@ export function buildSyncPlan(config, options, baseDir = PATCHSET_ROOT) {
 						...(options.dryRun ? ['--dry-run'] : []),
 						url,
 						`refs/heads/${branch}:refs/heads/${branch}`,
-						...(options.tags ? ['--tags'] : [])
+						...(options.tag ? [`refs/tags/${options.tag}:refs/tags/${options.tag}`] : [])
 					];
 			tasks.push({ repo: name, remote: remoteName, url, cwd, branch, args });
 		}
@@ -112,7 +112,7 @@ export function runGitSync(tasks, runner = spawnSync) {
 function main() {
 	const options = parseMirrorArgs(process.argv.slice(2));
 	if (options.help) {
-		console.log('Usage: node scripts/sync-mirrors.mjs [--check] [--dry-run] [--only runpm|runpm-patch] [--ref <branch>] [--tags]');
+		console.log('Usage: node scripts/sync-mirrors.mjs [--check] [--dry-run] [--only runpm|runpm-patch] [--ref <branch>] [--tag <tag>]');
 		process.exit(0);
 	}
 	const config = loadMirrorConfig(options.configPath);
