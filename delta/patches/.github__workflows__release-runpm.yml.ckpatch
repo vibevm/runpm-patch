@@ -10,7 +10,7 @@
 # contract-tests: runpm.guard.branding-and-shims
 --- /dev/null
 +++ b/.github/workflows/release-runpm.yml
-@@ -0,0 +1,132 @@
+@@ -0,0 +1,133 @@
 +# codkit:begin CK-build-010
 +name: Release runpm
 +
@@ -68,6 +68,7 @@
 +      - name: Install Rust toolchain
 +        uses: dtolnay/rust-toolchain@master
 +        with:
++          toolchain: "1.100.1"
 +          targets: ${{ matrix.rust_target }}
 +
 +      - name: Run policy guard tests
