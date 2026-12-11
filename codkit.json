@@ -1,0 +1,62 @@
+{
+  "codkitConfig": 4,
+  "pin": {
+    "tag": "v12.29.0",
+    "sha": "cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+    "date": "2026-12-09"
+  },
+  "upstreamAnchorCommit": "cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+  "type": "npm-package",
+  "typeConfig": {
+    "ownRoot": "runpm-own",
+    "packageRoot": "pnpm/npm/pnpm",
+    "monorepo": true,
+    "packageManager": "pnpm",
+    "dependencyProof": "none",
+    "overlayTargets": [
+      "pnpm/npm/get-pnpm/package.json"
+    ],
+    "commands": {
+      "build": [
+        "cargo build --release --bin pnpm"
+      ],
+      "test": {
+        "command": "node --test runpm-own/test/runpm-policy.guard.test.mjs"
+      },
+      "package": [
+        "node runpm-own/scripts/package-runpm.mjs"
+      ]
+    },
+    "outputs": [
+      ".build/runpm-*.tar.gz",
+      ".build/runpm-*.tgz",
+      ".build/SHA256SUMS.txt"
+    ],
+    "cleanupWhitelist": [
+      "target",
+      ".build",
+      "node_modules"
+    ],
+    "licensing": {
+      "upstreamLicenceFile": "LICENSE",
+      "upstreamComponent": "pnpm",
+      "upstreamPreserving": {
+        "patchSetLicence": "Universal Permissive License (UPL), Version 1.0",
+        "patchSetLicenceFile": "LICENSE.md",
+        "preservedExpression": "MIT",
+        "additiveNotice": "Copyright (c) 2026 Oleg Chirukhin <oleg@vibevm.org>",
+        "upstreamLicenceFiles": [
+          "LICENSE",
+          "pnpm/LICENSE"
+        ]
+      }
+    }
+  },
+  "discipline": "minimal-intervention@1",
+  "generatedBranchPrefix": "codkit/applied/",
+  "cycleBranchPrefix": "codkit/cycle/",
+  "releaseRefPrefix": "runpm/release/",
+  "publishRemoteUrl": null,
+  "buildWatchFile": null,
+  "conventionsExtensionFile": "codkit.conventions.json"
+}

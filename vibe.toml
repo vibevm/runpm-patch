@@ -1,0 +1,38 @@
+[project]
+process = "vibesdd"
+name = "runpm-patch"
+group = "org.vibevm.tools"
+version = "0.1.0"
+spec_format = "xml"
+authors = ["Oleg Chirukhin <oleg@vibevm.org>"]
+
+[requires.packages]
+"flow:org.vibevm.world/omnichannel" = "^1.0.13"
+"flow:org.vibevm.sdd/bounded" = "=1.0.15"
+"flow:org.vibevm.sdd/vibesdd" = "=1.0.15"
+"stack:org.vibevm.ai-native/rust-ai-native" = "^1.0.13"
+"stack:org.vibevm.ai-native/typescript-ai-native" = "^1.0.13"
+
+[requires.packages."flow:org.vibevm.sdd/quickplan"]
+version = "=1.0.15"
+link = "static-transitive"
+
+[requires.packages."org.vibevm.world/redbook"]
+version = "^1.0.13"
+link = "static-transitive"
+exclude = [
+  "org.vibevm.world/wal",
+  "org.vibevm.world/wal-specspaces",
+]
+
+[visibility]
+ignore-concept-warnings = ["WAL"]
+
+[[registry]]
+name = "vibespecs"
+url = "https://github.com/vibespecs"
+
+[[registry]]
+name = "vibespecs-gitverse"
+url = "https://gitverse.ru/vibespecs"
+naming = "name"

@@ -1,0 +1,7 @@
+.codkit/
+.vibe/
+**/.vibe-boot-*
+**/target/
+**/node_modules/
+codkit.local.json
+WORKING-RULES.local.md

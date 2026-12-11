@@ -1,0 +1,75 @@
+{
+  "codkitRemoved": 2,
+  "entries": [
+    {
+      "id": "CK-docs-003",
+      "kind": "file",
+      "target": ".github/FUNDING.yml",
+      "how": "pruned declaratively from generated tree via delta/removed.json",
+      "owner": "core",
+      "reason": "remove upstream funding metadata from corporate fork",
+      "link": "none",
+      "pin": "v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+      "contractTests": [
+        "runpm.guard.no-political-or-sponsor-files"
+      ],
+      "materialize": true
+    },
+    {
+      "id": "CK-docs-004",
+      "kind": "file",
+      "target": ".github/release-sponsors.md",
+      "how": "pruned declaratively from generated tree via delta/removed.json",
+      "owner": "core",
+      "reason": "remove upstream release sponsor banner table",
+      "link": "none",
+      "pin": "v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+      "contractTests": [
+        "runpm.guard.no-political-or-sponsor-files"
+      ],
+      "materialize": true
+    },
+    {
+      "id": "CK-docs-001",
+      "kind": "file",
+      "target": "CODE_OF_CONDUCT.md",
+      "how": "pruned declaratively from generated tree via delta/removed.json",
+      "owner": "core",
+      "reason": "remove upstream Code of Conduct file per owner policy",
+      "link": "none",
+      "pin": "v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+      "contractTests": [
+        "runpm.guard.no-political-or-sponsor-files"
+      ],
+      "materialize": true
+    },
+    {
+      "id": "CK-docs-002",
+      "kind": "file",
+      "target": "FUNDING.json",
+      "how": "pruned declaratively from generated tree via delta/removed.json",
+      "owner": "core",
+      "reason": "remove upstream funding manifest",
+      "link": "none",
+      "pin": "v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+      "contractTests": [
+        "runpm.guard.no-political-or-sponsor-files"
+      ],
+      "materialize": true
+    },
+    {
+      "id": "CK-pkg-001",
+      "kind": "directory",
+      "target": "pnpr",
+      "how": "pruned declaratively from generated tree via delta/removed.json",
+      "owner": "core",
+      "reason": "remove non-OSI PolyForm Shield License 1.0.0 noncompete subproject so fork tree is pure MIT",
+      "link": "none",
+      "pin": "v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+      "contractTests": [
+        "runpm.guard.no-non-osi-pnpr"
+      ],
+      "materialize": true
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# codkit-patch: 2
+# id: CK-cli-007
+# type: extend
+# category: own
+# owner: core
+# reason: add Windows cmd placeholder wrapper for runpx
+# link: none
+# cause: none
+# pin: v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9
+# contract-tests: runpm.guard.branding-and-shims
+--- /dev/null
++++ b/pnpm/npm/pnpm/runpx.cmd
+@@ -0,0 +1,3 @@
++@REM codkit:begin CK-cli-007
++@"%~dp0runpm.cmd" dlx %*
++@REM codkit:end CK-cli-007

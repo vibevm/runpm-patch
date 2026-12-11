@@ -1,0 +1,24 @@
+{
+  "codkitOverlay": 2,
+  "id": "CK-pkg-011",
+  "target": "pnpm/npm/get-pnpm/package.json",
+  "type": "modify",
+  "category": "own",
+  "owner": "core",
+  "reason": "remove upstream OpenCollective funding URL from get-pnpm manifest",
+  "link": "none",
+  "cause": "none",
+  "pin": "v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+  "contractTests": [
+    "runpm.guard.no-political-or-sponsor-files"
+  ],
+  "operations": [
+    {
+      "op": "remove",
+      "path": [
+        "funding"
+      ],
+      "expectUpstream": "https://opencollective.com/pnpm"
+    }
+  ]
+}

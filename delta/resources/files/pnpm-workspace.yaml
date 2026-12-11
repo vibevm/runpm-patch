@@ -1,0 +1,79 @@
+packages:
+  - pnpm/crates/deps-restorer/pnp-runtime
+  - pnpm/npm/get-pnpm
+  - pnpm/npm/napi
+  - pnpm/esm-loader
+  - pnpm/npm/pnpm
+  - pnpm/test-oracles
+  - pnpm/tasks/ecosystem-e2e/webcontainer
+  - pnpm/wasm
+  - '!vendor/**'
+  - '!bench-work-env/**'
+  - '!**/example/**'
+  - '!**/test/**'
+
+include:
+  ./.config/pnpm/policies.yaml:
+    - audit
+    - minimumReleaseAge
+    - minimumReleaseAgeExclude
+    - minimumReleaseAgeExcludePrune
+    - overrides
+    - packageExtensions
+    - permissions
+    - permissions.unused
+    - registries
+    - trustPolicy
+    - trustPolicyExclude
+    - trustPolicyExcludePrune
+    - trustPolicyIgnoreAfter
+    - warnUnusedOverrides
+  ./.config/pnpm/patches/patches.yaml:
+    - patchedDependencies
+    - patchesDir
+  ./.config/pnpm/catalog.yaml:
+    - catalog.mode
+    - catalog.unused
+    - catalogs
+    - update
+  ./.config/pnpm/tasks.yaml:
+    - concurrencyGroups
+    - pipelines
+    - tasks
+
+# Native workspace release management (consumed by `pnpm change` / `pnpm version -r`).
+versioning:
+  publishedPrivatePackages:
+    - pnpm
+    - '@pnpm/napi'
+  # Groups that always release together at one shared version:
+  #   - the Rust CLI wrapper and its NAPI addon;
+  fixed:
+    - [ 'pnpm', '@pnpm/napi' ]
+
+cargo:
+  enabled: true
+
+enablePrePostScripts: false
+
+engineStrict: false
+
+gitChecks: false
+
+lockfile:
+  format: v13
+  includeResolutionSettings: true
+
+nodeVersion: 22.13.0
+
+pnpmfile: .config/pnpm/pnpmfile.cjs
+
+publishBranch: main
+
+resolutionMode: lowest-direct
+
+savePrefix: ''
+
+virtualStoreType: global
+
+autoDedupe: true

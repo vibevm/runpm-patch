@@ -1,0 +1,594 @@
+[meta]
+generated_by = "vibe 1.0.15"
+generated_at = "2026-12-11T01:21:05Z"
+schema_version = 7
+root_dependencies = [
+    "stack:org.vibevm.ai-native/rust-ai-native@^1.0.13",
+    "stack:org.vibevm.ai-native/typescript-ai-native@^1.0.13",
+    "flow:org.vibevm.sdd/bounded@=1.0.15",
+    "flow:org.vibevm.sdd/quickplan@=1.0.15",
+    "flow:org.vibevm.sdd/vibesdd@=1.0.15",
+    "flow:org.vibevm.world/omnichannel@^1.0.13",
+    "org.vibevm.world/redbook@^1.0.13",
+]
+
+[[package]]
+kind = "flow"
+name = "bounded"
+group = "org.vibevm.sdd"
+version = "1.0.15"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.sdd.bounded.git"
+source_ref = "v1.0.15"
+resolved_commit = "9c4be14e4d9f22b2f62aebdd59588135184c66fb"
+content_hash = "sha256:b485cf2b9d5dce313ee8c9e0a75d8c33fe089e81f07f1293b669f11bef0f20ea"
+files_written = []
+admitted_by = "root-edge"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "quickplan"
+group = "org.vibevm.sdd"
+version = "1.0.15"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.sdd.quickplan.git"
+source_ref = "v1.0.15"
+resolved_commit = "2bb091392359d14d3efbde8a9923852a5f38015b"
+content_hash = "sha256:30e9b66797038297be7a1df662d3c6fb29ec43f833cd2dc2812e08952248ce13"
+files_written = []
+admitted_by = "root-edge"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "vibesdd"
+group = "org.vibevm.sdd"
+version = "1.0.15"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.sdd.vibesdd.git"
+source_ref = "v1.0.15"
+resolved_commit = "ff211862f2b8f0545af24ff65c3c6c2642d19414"
+content_hash = "sha256:683300ca4bc168e8f9b7a2fa2df54869747ebc2c80310da64d7e890f1c1d392d"
+files_written = []
+dependencies = ["flow:org.vibevm.world/git-practices@=1.0.13"]
+admitted_by = "root-edge"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "omnichannel"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.omnichannel.git"
+source_ref = "v1.0.13"
+resolved_commit = "5769de928fc18fd513343d713b5713d84afccad5"
+content_hash = "sha256:53745609f2ee7545a7b0c5912290c4a0ff224317feb71a055b54114d6dacec67"
+files_written = []
+admitted_by = "root-edge"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "redbook"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.redbook.git"
+source_ref = "v1.0.13"
+resolved_commit = "f8ee0b2e5e1555e50c4907743e916ff7dda4b824"
+content_hash = "sha256:8404246941256b865923fbf62237c7a66775603e071401f2c6ae8fcf8497863e"
+files_written = []
+dependencies = [
+    "flow:org.vibevm.world/addressable-specs@=1.0.13",
+    "flow:org.vibevm.world/campaign-plans@=1.0.13",
+    "flow:org.vibevm.world/comparative-research@=1.0.13",
+    "flow:org.vibevm.world/conflict-protocol@=1.0.13",
+    "flow:org.vibevm.world/decision-records@=1.0.13",
+    "flow:org.vibevm.world/dev-runtime-docs@=1.0.13",
+    "flow:org.vibevm.world/discovery-prompt@=1.0.13",
+    "flow:org.vibevm.world/git-practices@=1.0.13",
+    "flow:org.vibevm.world/health-audit@=1.0.13",
+    "flow:org.vibevm.world/licensing@=1.0.13",
+    "flow:org.vibevm.world/managed-blocks@=1.0.13",
+    "flow:org.vibevm.world/manual-tests@=1.0.13",
+    "flow:org.vibevm.world/operating-modes@=1.0.13",
+    "flow:org.vibevm.world/qualified-naming@=1.0.13",
+    "flow:org.vibevm.world/secrets-hygiene@=1.0.13",
+    "flow:org.vibevm.world/source-mirrors@=1.0.13",
+    "flow:org.vibevm.world/spec-genres@=1.0.13",
+    "flow:org.vibevm.world/sync-from-code@=1.0.13",
+    "flow:org.vibevm.world/tool-design-lessons@=1.0.13",
+    "flow:org.vibevm.world/two-process-model@=1.0.13",
+]
+admitted_by = "root-edge"
+source_kind = "registry"
+
+[[package]]
+kind = "stack"
+name = "rust-ai-native"
+group = "org.vibevm.ai-native"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.ai-native.rust-ai-native.git"
+source_ref = "v1.0.13"
+resolved_commit = "6de6c18e1c5cdfb8a247d0af0290b36b2db2e8b8"
+content_hash = "sha256:93a4d22c6fe2ff80ca2ac6374bd577f2307c009db12e698eb8f6d1d62916ca81"
+files_written = []
+dependencies = [
+    "lang:org.vibevm.ai-native/rust-ai-native-lang@=1.0.13",
+    "mcp:org.vibevm.ai-native/rust-ai-native-mcp@=1.0.13",
+]
+admitted_by = "root-edge"
+source_kind = "registry"
+
+[[package]]
+kind = "stack"
+name = "typescript-ai-native"
+group = "org.vibevm.ai-native"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.ai-native.typescript-ai-native.git"
+source_ref = "v1.0.13"
+resolved_commit = "a0cd0cdf97f7a46c1ff2aedf9d3827bc4e9e4932"
+content_hash = "sha256:4f18b26274f33e0f02fd53f82b5f9a75ce5537188a5602444725a6492b744763"
+files_written = []
+dependencies = [
+    "lang:org.vibevm.ai-native/typescript-ai-native-lang@=1.0.13",
+    "mcp:org.vibevm.ai-native/typescript-ai-native-mcp@=1.0.13",
+]
+admitted_by = "root-edge"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "core-ai-native"
+group = "org.vibevm.ai-native"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.ai-native.core-ai-native.git"
+source_ref = "v1.0.13"
+resolved_commit = "ddff8def7f20719686400c6464f448add448ba6b"
+content_hash = "sha256:c45832776c92396f40d8ef1e550ab08ddbae6194fcf630ea0af05831915914a5"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "lang"
+name = "rust-ai-native-lang"
+group = "org.vibevm.ai-native"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.ai-native.rust-ai-native-lang.git"
+source_ref = "v1.0.13"
+resolved_commit = "e700a382be8bd313caa1e2e51d80703eb0b4faff"
+content_hash = "sha256:0c57a4f1359566c5a4cb7811561dd2bbab9773318f36ab86abea41b7ab9cba46"
+files_written = []
+dependencies = ["flow:org.vibevm.ai-native/core-ai-native@=1.0.13"]
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "mcp"
+name = "rust-ai-native-mcp"
+group = "org.vibevm.ai-native"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.ai-native.rust-ai-native-mcp.git"
+source_ref = "v1.0.13"
+resolved_commit = "e04a4796dc6930b5b71918efb28e7d4245ac1f5c"
+content_hash = "sha256:4237bda6daa48ef7ad5b1701acec65d10be4d34a0d61f0281a8ca6f944b62048"
+files_written = []
+dependencies = ["lang:org.vibevm.ai-native/rust-ai-native-lang@=1.0.13"]
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "lang"
+name = "typescript-ai-native-lang"
+group = "org.vibevm.ai-native"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.ai-native.typescript-ai-native-lang.git"
+source_ref = "v1.0.13"
+resolved_commit = "86c7a4081232460e0e7b1e4e79f1359010a47de2"
+content_hash = "sha256:2f121217553b76280987c0f7b8d19cc1cc33266866f02a480c278bb11e47cbd1"
+files_written = []
+dependencies = ["flow:org.vibevm.ai-native/core-ai-native@=1.0.13"]
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "mcp"
+name = "typescript-ai-native-mcp"
+group = "org.vibevm.ai-native"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.ai-native.typescript-ai-native-mcp.git"
+source_ref = "v1.0.13"
+resolved_commit = "f24a14f294b9def0379e562764a853353b75d384"
+content_hash = "sha256:88ffd43c6c72aa501e56f94c0f8d18f37d7b7538d24c8ce2912f75c2219f9d0a"
+files_written = []
+dependencies = ["lang:org.vibevm.ai-native/typescript-ai-native-lang@=1.0.13"]
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "addressable-specs"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.addressable-specs.git"
+source_ref = "v1.0.13"
+resolved_commit = "afb6c093915eecb878ca1104cea234ebcf362750"
+content_hash = "sha256:8c8276ee6f7fe67ee18221726d69c1f5b7c634bd687641cee2559c15dd31f3f2"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "campaign-plans"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.campaign-plans.git"
+source_ref = "v1.0.13"
+resolved_commit = "0e4113d0e55d194842b00feddfbd7dce864b0fd9"
+content_hash = "sha256:5c7fe6702a108fe73f1f8ce03ed524b952e10328eb67a0ac2c867e4d236461ff"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "comparative-research"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.comparative-research.git"
+source_ref = "v1.0.13"
+resolved_commit = "697899a17b38407f932ebf5cf7a77a5c0c784190"
+content_hash = "sha256:13eda5d85bbd862f7bc3886cb7a7a6f5fe93ecd27bd1fbb92949251fbc865fe1"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "conflict-protocol"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.conflict-protocol.git"
+source_ref = "v1.0.13"
+resolved_commit = "72a01bb75b3b757a79634f61b6a2fd024a2816fc"
+content_hash = "sha256:9f32ac965ff496c2704f42dfe5accb66a4c72b9bc8964d9bebe4e755f7d3786e"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "decision-records"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.decision-records.git"
+source_ref = "v1.0.13"
+resolved_commit = "23e560839da33552e14c408918bdc84e4877d8d0"
+content_hash = "sha256:5f3cc75f881eb2b7ab10165891eca68e3b9d0d722f9c92ed8a6e21b7160eba6c"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "dev-runtime-docs"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.dev-runtime-docs.git"
+source_ref = "v1.0.13"
+resolved_commit = "fd794a3c78467c3fd4e8ae0dab1fa69f825c9398"
+content_hash = "sha256:46af2830278bed1e819ad605b461c05e28eb1b347112fcc2e271d955b19c12d5"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "discovery-prompt"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.discovery-prompt.git"
+source_ref = "v1.0.13"
+resolved_commit = "4e52da0d37144790195bc189c6869643fcbf89a6"
+content_hash = "sha256:c48bc56789a56a6b1897c318a30562c4e4d05cf19bcb988db5ab6f710ccc5a11"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "git-atomic-commits"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.git-atomic-commits.git"
+source_ref = "v1.0.13"
+resolved_commit = "90afed088095dc4953febf51ac4c195dbfda6a46"
+content_hash = "sha256:d244dc8491443220003db6c7b457a018638f56830c762e2521c944646b380754"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "git-attribution-policy"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.git-attribution-policy.git"
+source_ref = "v1.0.13"
+resolved_commit = "c9d738e0e8ce900645053bf87fbf9fc679044b33"
+content_hash = "sha256:ba0315d78fe4d4032dfc1107dd2e20f70e8515c4e6842b9ab12f938ae8be8a61"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "git-autonomy"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.git-autonomy.git"
+source_ref = "v1.0.13"
+resolved_commit = "8338aba1623826e4556c50d0492163f382d92472"
+content_hash = "sha256:b8f0dc4ce15e0d00dc249d53f491d7e0ac28664c4e21e78adc20c9a0046212bc"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "git-conventional-commits"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.git-conventional-commits.git"
+source_ref = "v1.0.13"
+resolved_commit = "f73840391e35cca87642e23ab1a3a9398f18d820"
+content_hash = "sha256:5aeb11831f77b74f671257c1453a785fe8339706036b5a9cd6dd97a1a23717a7"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "git-practices"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.git-practices.git"
+source_ref = "v1.0.13"
+resolved_commit = "0ff2015613ee9d68422e4315109c420b5b85fd7e"
+content_hash = "sha256:0e3858c4400a605a94d9ac7a71e44f6311762050073cdc1f8bbc0c9552dde5cd"
+files_written = []
+dependencies = [
+    "flow:org.vibevm.world/git-atomic-commits@=1.0.13",
+    "flow:org.vibevm.world/git-attribution-policy@=1.0.13",
+    "flow:org.vibevm.world/git-autonomy@=1.0.13",
+    "flow:org.vibevm.world/git-conventional-commits@=1.0.13",
+]
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "health-audit"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.health-audit.git"
+source_ref = "v1.0.13"
+resolved_commit = "443bade04f4d1ba0e414a2fdabe497742c284a82"
+content_hash = "sha256:9cb37fe171c05e6dc2b4d2e4560a812f3a90f684629263b91b9a18d12d816ad2"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "licensing"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.licensing.git"
+source_ref = "v1.0.13"
+resolved_commit = "e4210c22b58765d0c6f95762b4c4184592e50403"
+content_hash = "sha256:be0a26f77b76c8db8df3fe2e7e60757efb68e3766f4dbd145a025e69003d6000"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "managed-blocks"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.managed-blocks.git"
+source_ref = "v1.0.13"
+resolved_commit = "76d22731741ae03d39643b04d90a8852a2c033b8"
+content_hash = "sha256:bce2ebca01e42c7584b5ba4c517e785d899cd80541387a563286d54366d8ebbb"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "manual-tests"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.manual-tests.git"
+source_ref = "v1.0.13"
+resolved_commit = "78b75ccdbce6a0a6815e8fe3bf7dea8b78ce57fd"
+content_hash = "sha256:182b747c78894a7719bcd8d3bb4cec0ca44172b534f84f7b239cf32ca1560e39"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "operating-modes"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.operating-modes.git"
+source_ref = "v1.0.13"
+resolved_commit = "018256ef0efab8914cd5c906873bd2d51fe0ba37"
+content_hash = "sha256:edc3057ccc39737ceedfd56b448baf066c65201de10008a9e6d26c876f162e40"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "qualified-naming"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.qualified-naming.git"
+source_ref = "v1.0.13"
+resolved_commit = "991f94b3657634ccd77b3f1ff5d73047b918cd6f"
+content_hash = "sha256:9de5ccf6ddf9794d5fea0ddc11eaedebf6289ce253861ce450ebbdaa62f09221"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "secrets-hygiene"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.secrets-hygiene.git"
+source_ref = "v1.0.13"
+resolved_commit = "f97a6a1e3c2b7f169b6725c97e3b0da292f177ab"
+content_hash = "sha256:f5b0536dcec003898c0c79dd4b00d213a7a2a75f5f2f6a6356a9d0366e1a7cd9"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "source-mirrors"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.source-mirrors.git"
+source_ref = "v1.0.13"
+resolved_commit = "353f69ba1bd1fc55cc7201b0070adf241a32b957"
+content_hash = "sha256:e85f55384d0c6bd1dfb849293c80e4a049c9a27186575b4167a5e1a95fd4582a"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "spec-genres"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.spec-genres.git"
+source_ref = "v1.0.13"
+resolved_commit = "6703a6e654acd3bda82ce8a298b15739be3c5ac1"
+content_hash = "sha256:285cd7bb924f9104ca7a8062fec574f38d99198ac31a6d5a8fa52e9d2d274fdd"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "sync-from-code"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.sync-from-code.git"
+source_ref = "v1.0.13"
+resolved_commit = "2a9c8dbea2a4ceeb7020ac5a53a93f8c9d9b844a"
+content_hash = "sha256:a0793069144558ce28d387eb438b7ad9d685f7279376c7dd07ff4d7757c05c1d"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "tool-design-lessons"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.tool-design-lessons.git"
+source_ref = "v1.0.13"
+resolved_commit = "f73b9471a341b7eb4713584c9a7558f6fd89d54e"
+content_hash = "sha256:167011c6d8b1044dfd45b2105814c6c9eaf5d5e28ef4c497dd1693ef14ef0e5a"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"
+
+[[package]]
+kind = "flow"
+name = "two-process-model"
+group = "org.vibevm.world"
+version = "1.0.13"
+authors = ["Oleg Chirukhin"]
+registry = "vibespecs"
+source_url = "https://github.com/vibespecs/org.vibevm.world.two-process-model.git"
+source_ref = "v1.0.13"
+resolved_commit = "c3428af81c3b845a9fbd9193da473b971e01249e"
+content_hash = "sha256:0de91d53a9c35656495dac4ca15088f3f87dda65cd04d7ad25d2452959cf8f3d"
+files_written = []
+admitted_by = "public-chain"
+source_kind = "registry"

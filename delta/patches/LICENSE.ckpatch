@@ -1,0 +1,20 @@
+# codkit-patch: 2
+# id: CK-license-001
+# type: modify
+# category: own
+# owner: core
+# reason: append fork author copyright notice while preserving upstream MIT license verbatim
+# link: none
+# cause: none
+# pin: v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9
+# contract-tests: runpm.guard.branding-and-shims
+--- a/LICENSE
++++ b/LICENSE
+@@ -2,6 +2,7 @@
+ 
+ Copyright (c) 2015-2016 Rico Sta. Cruz and other contributors
+ Copyright (c) 2016-2026 Zoltan Kochan and other contributors
++Copyright (c) 2026 Oleg Chirukhin <oleg@vibevm.org>
+ 
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal

@@ -1,0 +1,21 @@
+# codkit-patch: 2
+# id: CK-cli-004
+# type: extend
+# category: own
+# owner: core
+# reason: add runpm primary runner placeholder script beside pnpm shim
+# link: none
+# cause: none
+# pin: v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9
+# contract-tests: runpm.guard.branding-and-shims
+--- /dev/null
++++ b/pnpm/npm/pnpm/runpm
+@@ -0,0 +1,8 @@
++# Shebang-less placeholder script for runpm; install.js replaces this file with
++# the native runpm binary during installation.
++self=$0
++case $self in
++  */*) ;;
++  *) self=./$self ;;
++esac
++exec "${self%/*}/pnpm" "$@"

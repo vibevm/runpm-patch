@@ -1,0 +1,9 @@
+{
+  "codkitOwners": 1,
+  "owners": {
+    "core": {
+      "contact": "Oleg Chirukhin <oleg@vibevm.org>",
+      "scope": "runpm fork maintenance, depoliticization, licensing, packaging, and release automation"
+    }
+  }
+}

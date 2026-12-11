@@ -1,0 +1,155 @@
+{
+  "codkitResourceMap": 2,
+  "entries": [
+    {
+      "id": "CK-build-006",
+      "target": ".config/deny.toml",
+      "source": "delta/resources/files/.config__deny.toml",
+      "type": "modify",
+      "category": "own",
+      "owner": "core",
+      "reason": "remove pnpr non-OSI license exceptions and clarify blocks from cargo-deny configuration",
+      "link": "none",
+      "cause": "none",
+      "pin": "v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+      "contractTests": [
+        "runpm.guard.no-non-osi-pnpr"
+      ]
+    },
+    {
+      "id": "CK-build-001",
+      "target": "Cargo.toml",
+      "source": "delta/resources/files/Cargo.toml",
+      "type": "modify",
+      "category": "own",
+      "owner": "core",
+      "reason": "remove pnpr workspace members and dependencies and update package metadata for runpm",
+      "link": "none",
+      "cause": "none",
+      "pin": "v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+      "contractTests": [
+        "runpm.guard.no-non-osi-pnpr"
+      ]
+    },
+    {
+      "id": "CK-docs-010",
+      "target": "README.md",
+      "source": "delta/resources/files/README.md",
+      "type": "modify",
+      "category": "own",
+      "owner": "core",
+      "reason": "remove political banner, sponsors, and PolyForm Shield references and adopt runpm motto",
+      "link": "none",
+      "cause": "none",
+      "pin": "v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+      "contractTests": [
+        "runpm.guard.no-political-or-sponsor-files"
+      ]
+    },
+    {
+      "id": "CK-build-005",
+      "target": "pnpm-workspace.yaml",
+      "source": "delta/resources/files/pnpm-workspace.yaml",
+      "type": "modify",
+      "category": "own",
+      "owner": "core",
+      "reason": "remove pnpr and registry-mock workspace packages after pruning pnpr subtree",
+      "link": "none",
+      "cause": "none",
+      "pin": "v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+      "contractTests": [
+        "runpm.guard.no-non-osi-pnpr"
+      ]
+    },
+    {
+      "id": "CK-build-002",
+      "target": "pnpm/crates/cli/Cargo.toml",
+      "source": "delta/resources/files/pnpm__crates__cli__Cargo.toml",
+      "type": "modify",
+      "category": "own",
+      "owner": "core",
+      "reason": "remove pnpr and pnpr-fixtures dev-dependencies after pruning pnpr subtree",
+      "link": "none",
+      "cause": "none",
+      "pin": "v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+      "contractTests": [
+        "runpm.guard.no-non-osi-pnpr"
+      ]
+    },
+    {
+      "id": "CK-build-003",
+      "target": "pnpm/crates/pnpr-client/Cargo.toml",
+      "source": "delta/resources/files/pnpm__crates__pnpr-client__Cargo.toml",
+      "type": "modify",
+      "category": "own",
+      "owner": "core",
+      "reason": "remove pnpr and pnpr-fixtures dev-dependencies after pruning pnpr subtree",
+      "link": "none",
+      "cause": "none",
+      "pin": "v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+      "contractTests": [
+        "runpm.guard.no-non-osi-pnpr"
+      ]
+    },
+    {
+      "id": "CK-build-004",
+      "target": "pnpm/crates/testing-utils-registry/Cargo.toml",
+      "source": "delta/resources/files/pnpm__crates__testing-utils-registry__Cargo.toml",
+      "type": "modify",
+      "category": "own",
+      "owner": "core",
+      "reason": "remove pnpr and pnpr-fixtures dependencies after pruning pnpr subtree",
+      "link": "none",
+      "cause": "none",
+      "pin": "v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+      "contractTests": [
+        "runpm.guard.no-non-osi-pnpr"
+      ]
+    },
+    {
+      "id": "CK-docs-011",
+      "target": "pnpm/npm/pnpm/README.md",
+      "source": "delta/resources/files/pnpm__npm__pnpm__README.md",
+      "type": "modify",
+      "category": "own",
+      "owner": "core",
+      "reason": "remove political banner and sponsors from published npm package README and adopt runpm motto",
+      "link": "none",
+      "cause": "none",
+      "pin": "v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+      "contractTests": [
+        "runpm.guard.no-political-or-sponsor-files"
+      ]
+    },
+    {
+      "id": "CK-cli-001",
+      "target": "pnpm/npm/pnpm/install.js",
+      "source": "delta/resources/files/pnpm__npm__pnpm__install.js",
+      "type": "modify",
+      "category": "own",
+      "owner": "core",
+      "reason": "link both runpm runner and pnpm compatibility shims to the native binary",
+      "link": "none",
+      "cause": "none",
+      "pin": "v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+      "contractTests": [
+        "runpm.guard.branding-and-shims"
+      ]
+    },
+    {
+      "id": "CK-cli-002",
+      "target": "pnpm/npm/pnpm/native-binary.mjs",
+      "source": "delta/resources/files/pnpm__npm__pnpm__native-binary.mjs",
+      "type": "modify",
+      "category": "own",
+      "owner": "core",
+      "reason": "resolve bundled native runpm binary or @vibevm/runpm.<target> optional platform package",
+      "link": "none",
+      "cause": "none",
+      "pin": "v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+      "contractTests": [
+        "runpm.guard.branding-and-shims"
+      ]
+    }
+  ]
+}

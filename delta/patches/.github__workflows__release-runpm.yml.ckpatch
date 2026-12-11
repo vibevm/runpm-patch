@@ -1,0 +1,145 @@
+# codkit-patch: 2
+# id: CK-build-010
+# type: extend
+# category: own
+# owner: core
+# reason: add cross-platform GitHub Actions release workflow for runpm native archives and SHA256SUMS
+# link: none
+# cause: none
+# pin: v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9
+# contract-tests: runpm.guard.branding-and-shims
+--- /dev/null
++++ b/.github/workflows/release-runpm.yml
+@@ -0,0 +1,132 @@
++# codkit:begin CK-build-010
++name: Release runpm
++
++on:
++  push:
++    tags:
++      - "v*"
++  workflow_dispatch:
++    inputs:
++      tag:
++        description: "Release tag to publish (for example v12.29.0)"
++        required: true
++        type: string
++
++permissions:
++  contents: write
++
++jobs:
++  build:
++    name: Build ${{ matrix.target_label }}
++    runs-on: ${{ matrix.os }}
++    strategy:
++      fail-fast: false
++      matrix:
++        include:
++          - os: ubuntu-latest
++            rust_target: x86_64-unknown-linux-gnu
++            target_label: linux-x64
++            archive_ext: tar.gz
++            exe_ext: ""
++          - os: ubuntu-24.04-arm
++            rust_target: aarch64-unknown-linux-gnu
++            target_label: linux-arm64
++            archive_ext: tar.gz
++            exe_ext: ""
++          - os: macos-15-intel
++            rust_target: x86_64-apple-darwin
++            target_label: darwin-x64
++            archive_ext: tar.gz
++            exe_ext: ""
++          - os: macos-latest
++            rust_target: aarch64-apple-darwin
++            target_label: darwin-arm64
++            archive_ext: tar.gz
++            exe_ext: ""
++          - os: windows-latest
++            rust_target: x86_64-pc-windows-msvc
++            target_label: win32-x64
++            archive_ext: zip
++            exe_ext: ".exe"
++    steps:
++      - name: Checkout repository
++        uses: actions/checkout@v4
++
++      - name: Install Rust toolchain
++        uses: dtolnay/rust-toolchain@master
++        with:
++          targets: ${{ matrix.rust_target }}
++
++      - name: Run policy guard tests
++        shell: bash
++        run: node --test runpm-own/test/runpm-policy.guard.test.mjs
++
++      - name: Build native runpm binary
++        shell: bash
++        run: cargo build --release --bin pnpm --target ${{ matrix.rust_target }}
++
++      - name: Stage release archive
++        shell: bash
++        env:
++          TARGET_LABEL: ${{ matrix.target_label }}
++          RUST_TARGET: ${{ matrix.rust_target }}
++          ARCHIVE_EXT: ${{ matrix.archive_ext }}
++          EXE_EXT: ${{ matrix.exe_ext }}
++        run: |
++          set -euo pipefail
++          VERSION="$(node -p "JSON.parse(require('fs').readFileSync('pnpm/npm/pnpm/package.json', 'utf8')).version")"
++          STAGE="release-stage/runpm-${VERSION}-${TARGET_LABEL}"
++          mkdir -p "${STAGE}" dist-release
++          BIN="target/${RUST_TARGET}/release/pnpm${EXE_EXT}"
++          for name in runpm runpx pnpm pn pnpx pnx; do
++            cp "${BIN}" "${STAGE}/${name}${EXE_EXT}"
++            chmod +x "${STAGE}/${name}${EXE_EXT}" || true
++          done
++          cp LICENSE "${STAGE}/LICENSE"
++          cp README.md "${STAGE}/README.md"
++          if [ -f pnpm/npm/pnpm/THIRD-PARTY-NOTICES.md ]; then
++            cp pnpm/npm/pnpm/THIRD-PARTY-NOTICES.md "${STAGE}/THIRD-PARTY-NOTICES.md"
++          fi
++          if [ "${ARCHIVE_EXT}" = "zip" ]; then
++            powershell -NoProfile -Command "Compress-Archive -Path '${STAGE}\\*' -DestinationPath 'dist-release/runpm-${VERSION}-${TARGET_LABEL}.zip' -Force"
++          else
++            tar -czf "dist-release/runpm-${VERSION}-${TARGET_LABEL}.tar.gz" -C release-stage "runpm-${VERSION}-${TARGET_LABEL}"
++          fi
++
++      - name: Upload build artifact
++        uses: actions/upload-artifact@v4
++        with:
++          name: runpm-${{ matrix.target_label }}
++          path: dist-release/*
++
++  publish:
++    name: Publish GitHub Release
++    needs: build
++    runs-on: ubuntu-latest
++    steps:
++      - name: Download all artifacts
++        uses: actions/download-artifact@v4
++        with:
++          path: release-assets
++          merge-multiple: true
++
++      - name: Generate SHA256SUMS.txt
++        shell: bash
++        run: |
++          set -euo pipefail
++          cd release-assets
++          sha256sum runpm-* > SHA256SUMS.txt
++          cat SHA256SUMS.txt
++
++      - name: Create or update GitHub Release
++        env:
++          GH_TOKEN: ${{ github.token }}
++          RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
++        run: |
++          set -euo pipefail
++          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
++            gh release upload "${RELEASE_TAG}" release-assets/* --clobber
++          else
++            gh release create "${RELEASE_TAG}" release-assets/*               --title "runpm ${RELEASE_TAG}"               --notes "Ideology-safe, improved fork of pnpm (${RELEASE_TAG}). Includes runpm runner, pnpm compatibility shims, MIT LICENSE, and SHA256SUMS.txt."
++          fi
++# codkit:end CK-build-010

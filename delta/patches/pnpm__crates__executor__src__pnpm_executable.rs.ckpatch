@@ -1,0 +1,24 @@
+# codkit-patch: 2
+# id: CK-cli-003
+# type: modify
+# category: own
+# owner: core
+# reason: recognize runpx executable alias as dlx invocation alongside pnpx and pnx
+# link: none
+# cause: none
+# pin: v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9
+# contract-tests: runpm.guard.branding-and-shims
+--- a/pnpm/crates/executor/src/pnpm_executable.rs
++++ b/pnpm/crates/executor/src/pnpm_executable.rs
+@@ -28,6 +28,11 @@
+ /// of the `pnpx` and `pnx` aliases that run pnpm as `pnpm dlx`.
+ #[must_use]
+ pub fn is_pnpx_alias(exe_stem: &str) -> bool {
++    // codkit:begin CK-cli-003
++    if exe_stem.eq_ignore_ascii_case("runpx") {
++        return true;
++    }
++    // codkit:end CK-cli-003
+     exe_stem.eq_ignore_ascii_case("pnpx") || exe_stem.eq_ignore_ascii_case("pnx")
+ }
+ 

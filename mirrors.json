@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "repositories": {
+    "runpm-patch": {
+      "localDir": ".",
+      "defaultBranch": "main",
+      "remotes": {
+        "github": "git@github.com:vibevm/runpm-patch.git",
+        "gitverse": "git@gitverse.ru:vibevm/runpm-patch.git"
+      }
+    },
+    "runpm": {
+      "localDir": "../runpm",
+      "defaultBranch": "main",
+      "remotes": {
+        "github": "git@github.com:vibevm/runpm.git",
+        "gitverse": "git@gitverse.ru:vibevm/runpm.git"
+      }
+    }
+  }
+}

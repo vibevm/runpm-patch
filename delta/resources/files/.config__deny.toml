@@ -1,0 +1,100 @@
+# Configuration for cargo-deny (https://embarkstudios.github.io/cargo-deny/).
+# The schema evolves fast; fields follow the 0.19+ format.
+
+# --- Graph ---------------------------------------------------------------
+[graph]
+targets = []
+all-features = false
+no-default-features = false
+
+# --- Output --------------------------------------------------------------
+[output]
+feature-depth = 1
+
+# --- Advisories ----------------------------------------------------------
+# https://embarkstudios.github.io/cargo-deny/checks/advisories/cfg.html
+[advisories]
+db-path = "~/.cargo/advisory-db"
+db-urls = ["https://github.com/rustsec/advisory-db"]
+unmaintained = "workspace"
+yanked = "warn"
+ignore = [
+  { id = "RUSTSEC-2023-0071", reason = "Only public-key verification is performed for Node.js OpenPGP release signatures; no RSA private-key operation is exposed." },
+  { id = "RUSTSEC-2026-0387", reason = "The unpatched crypto-bigint 0.5 copy is reached only through pgp for public-key signature verification; every signing path is on p256 0.14 and crypto-bigint 0.7." },
+  { id = "RUSTSEC-2026-0367", reason = "Zip extraction iterates entries manually with enclosed_name validation and explicit safe file writing." },
+  { id = "RUSTSEC-2026-0368", reason = "Zip extraction does not use ZipArchive::extract(); symlink validation is handled independently in pnpm-tarball." },
+  { id = "RUSTSEC-2026-0369", reason = "Zip streams are never extracted through ZipStreamReader::extract()." },
+  { id = "RUSTSEC-2026-0459", reason = "Store SQLite databases are opened only in user-owned store directories." },
+  { id = "RUSTSEC-2026-0620", reason = "The unpatched curve25519-dalek 4.1 copy compiles its AVX-512 backend only on nightly Rust; runpm builds on the pinned stable toolchain." },
+]
+
+# --- Licenses ------------------------------------------------------------
+# https://embarkstudios.github.io/cargo-deny/checks/licenses/cfg.html
+[licenses]
+allow = [
+  "MIT",
+  "MPL-2.0",
+  "Apache-2.0",
+  "Unicode-3.0",
+  "Unicode-DFS-2016",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "BSL-1.0",
+  "CDLA-Permissive-2.0",
+  "ISC",
+  "Zlib",
+]
+confidence-threshold = 0.8
+exceptions = [
+  { name = "winx", allow = ["Apache-2.0 WITH LLVM-exception"] },
+  { name = "creusot-std", allow = ["LGPL-2.1-or-later"] },
+  { name = "creusot-std-proc", allow = ["LGPL-2.1-or-later"] },
+]
+
+[[licenses.clarify]]
+name = "ring"
+version = "*"
+expression = "MIT AND ISC AND OpenSSL"
+license-files = [
+  { path = "LICENSE", hash = 0xbd0eed23 },
+]
+
+[licenses.private]
+ignore = false
+registries = []
+
+# --- Bans ----------------------------------------------------------------
+# https://embarkstudios.github.io/cargo-deny/checks/bans/cfg.html
+[bans]
+multiple-versions = "warn"
+wildcards = "allow"
+highlight = "all"
+workspace-default-features = "allow"
+external-default-features = "allow"
+allow = []
+deny = [
+  { name = "h2", version = ">=0.4, <0.4.16" },
+  { name = "crypto-bigint", version = "<0.7.6", wrappers = ["cx448", "elliptic-curve"] },
+  { name = "elliptic-curve", version = "<0.14", wrappers = ["cx448", "ecdsa", "k256", "p256", "p384", "p521", "pgp", "primeorder"] },
+  { name = "curve25519-dalek", version = ">=5.0.0, <5.1.0" },
+  { name = "ecdsa", version = "<0.17", wrappers = ["k256", "p256", "p384", "p521", "pgp"] },
+  { name = "p256", version = "<0.14", wrappers = ["pgp"] },
+  { name = "p384", version = "<0.14", wrappers = ["pgp"] },
+  { name = "k256", version = "<0.14", wrappers = ["pgp"] },
+  { name = "p521", version = "<0.14", wrappers = ["pgp"] },
+]
+skip = []
+skip-tree = []
+
+# --- Sources -------------------------------------------------------------
+# https://embarkstudios.github.io/cargo-deny/checks/sources/cfg.html
+[sources]
+unknown-registry = "warn"
+unknown-git = "warn"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = ["https://github.com/pnpm/node-semver-rs", "https://github.com/pnpm/dashmap"]
+
+[sources.allow-org]
+github = []
+gitlab = []
+bitbucket = []

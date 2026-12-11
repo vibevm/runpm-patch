@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<spec xmlns="https://vibevm.org/spec/1">
+  <title id="root">mcp:org.vibevm.ai-native/rust-ai-native-mcp</title>
+  <status stage="doc" state="done" audience="user"/>
+  <p><SERVED-OVER-MCP-AS-ONE-STDIO-BINARY fact="true" status="impl/done">The AI-Native Rust discipline served over MCP: one stdio binary
+(`rust-ai-native-mcp`), eighteen tools — the whole `rust-ai-native`
+command surface (init, floor, the conform and specmap gates, trace,
+test-gate, tripwire, health, fast-loop, codemod, ledger) plus the tcg
+type oracle (validate / scope / complete / type / bench over a
+persistent rust-analyzer session).</SERVED-OVER-MCP-AS-ONE-STDIO-BINARY></p>
+  <facts ordered="false">
+    <INSTALL-PULLS-THE-MATCHING-STACK-AT-THE-EXACT-PIN fact="true" status="impl/done">**Install:** `vibe install mcp:org.vibevm.ai-native/rust-ai-native-mcp` — the
+  exact `=` pin pulls the matching `stack:org.vibevm.ai-native/rust-ai-native-lang`.</INSTALL-PULLS-THE-MATCHING-STACK-AT-THE-EXACT-PIN>
+    <REGISTER-WRITES-THE-SERVER-INTO-THE-AGENT-CONFIG fact="true" status="impl/done">**Register:** `vibe mcp install` writes the server into your agent's
+  config (a vibevm-managed entry; the command line is the slot's built
+  artifact — `vibe bin build rust-ai-native-mcp` compiles it).</REGISTER-WRITES-THE-SERVER-INTO-THE-AGENT-CONFIG>
+    <SERVE-NEEDS-NO-VIBE-IN-THE-RUNTIME-PATH fact="true" status="impl/done">**Serve:** the agent host launches the binary directly. No vibe in
+  the runtime path — a consumer without vibe can build this package's
+  workspace with cargo alone and wire the binary by hand.</SERVE-NEEDS-NO-VIBE-IN-THE-RUNTIME-PATH>
+  </facts>
+  <p><server-brief-pointer fact="true" status="impl/done">The brief (tool inventory, the tool↔CLI parity map, the session and
+capture semantics): [`vibevm/vibespecs/tools/discipline-mcp-rust.xml`](vibevm/vibespecs/tools/discipline-mcp-rust.xml).</server-brief-pointer></p>
+  <p><PREREQUISITE-THE-RUST-ANALYZER-COMPONENT fact="true" status="impl/done">Prerequisite (inherited from the stack): `rustup component add
+rust-analyzer`.</PREREQUISITE-THE-RUST-ANALYZER-COMPONENT></p>
+</spec>

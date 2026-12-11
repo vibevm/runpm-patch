@@ -1,0 +1,167 @@
+{
+  "codkitOverlay": 2,
+  "id": "CK-pkg-010",
+  "target": "pnpm/npm/pnpm/package.json",
+  "type": "modify",
+  "category": "own",
+  "owner": "core",
+  "reason": "brand published npm package as @vibevm/runpm with both runpm runner and pnpm compatibility shims",
+  "link": "none",
+  "cause": "none",
+  "pin": "v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+  "contractTests": [
+    "runpm.guard.branding-and-shims"
+  ],
+  "operations": [
+    {
+      "op": "set",
+      "path": [
+        "name"
+      ],
+      "value": "@vibevm/runpm",
+      "expectUpstream": "pnpm"
+    },
+    {
+      "op": "remove",
+      "path": [
+        "private"
+      ],
+      "expectUpstream": true
+    },
+    {
+      "op": "set",
+      "path": [
+        "publishConfig",
+        "access"
+      ],
+      "value": "public",
+      "expectUpstream": {
+        "$absent": true
+      }
+    },
+    {
+      "op": "set",
+      "path": [
+        "description"
+      ],
+      "value": "Ideology-safe, improved fork of pnpm",
+      "expectUpstream": "Fast, disk space efficient package manager"
+    },
+    {
+      "op": "set",
+      "path": [
+        "homepage"
+      ],
+      "value": "https://github.com/vibevm/runpm",
+      "expectUpstream": "https://pnpm.io"
+    },
+    {
+      "op": "set",
+      "path": [
+        "bugs"
+      ],
+      "value": "https://github.com/vibevm/runpm/issues",
+      "expectUpstream": "https://github.com/pnpm/pnpm/issues"
+    },
+    {
+      "op": "set",
+      "path": [
+        "repository",
+        "url"
+      ],
+      "value": "https://github.com/vibevm/runpm",
+      "expectUpstream": "https://github.com/pnpm/pnpm"
+    },
+    {
+      "op": "set",
+      "path": [
+        "bin"
+      ],
+      "value": {
+        "runpm": "runpm",
+        "runpx": "runpx",
+        "pnpm": "pnpm",
+        "pn": "pn",
+        "pnpx": "pnpx",
+        "pnx": "pnx"
+      },
+      "expectUpstream": {
+        "pnpm": "pnpm",
+        "pn": "pn",
+        "pnpx": "pnpx",
+        "pnx": "pnx"
+      }
+    },
+    {
+      "op": "set",
+      "path": [
+        "files"
+      ],
+      "value": [
+        "runpm",
+        "runpx",
+        "runpm.cmd",
+        "runpx.cmd",
+        "pnpm",
+        "pn",
+        "pnpx",
+        "pnx",
+        "pnpm.cmd",
+        "pn.cmd",
+        "pnpx.cmd",
+        "pnx.cmd",
+        "bin/",
+        "install.js",
+        "native-binary.mjs",
+        "THIRD-PARTY-NOTICES.md",
+        "LICENSE"
+      ],
+      "expectUpstream": [
+        "pnpm",
+        "pn",
+        "pnpx",
+        "pnx",
+        "pnpm.cmd",
+        "pn.cmd",
+        "pnpx.cmd",
+        "pnx.cmd",
+        "bin/",
+        "install.js",
+        "native-binary.mjs",
+        "dist/",
+        "THIRD-PARTY-NOTICES.md"
+      ]
+    },
+    {
+      "op": "set",
+      "path": [
+        "optionalDependencies"
+      ],
+      "value": {
+        "@vibevm/runpm.linux-x64": "12.29.0"
+      },
+      "expectUpstream": {
+        "$absent": true
+      }
+    },
+    {
+      "op": "remove",
+      "path": [
+        "dependencies"
+      ],
+      "expectUpstream": {
+        "get-pnpm": "workspace:~",
+        "node-gyp": "catalog:"
+      }
+    },
+    {
+      "op": "remove",
+      "path": [
+        "devDependencies"
+      ],
+      "expectUpstream": {
+        "nm-prune": "catalog:"
+      }
+    }
+  ]
+}

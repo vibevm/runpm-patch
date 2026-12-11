@@ -1,0 +1,11 @@
+<spec id="PROP-001" title="runpm — Ideology-Safe, Improved Fork of pnpm" status="spec/done">
+  <summary>
+    <p><RUNPM-PURPOSE fact="true" status="spec/done">`runpm` is a Codkit-managed, ideology-safe, improved fork of `pnpm` that provides both the `runpm` CLI runner and a drop-in `pnpm` compatibility shim while maintaining 100% compatibility with `pnpm-lock.yaml` and `pnpm-workspace.yaml`.</RUNPM-PURPOSE></p>
+  </summary>
+  <invariants title="Core Invariants">
+    <p><RUNPM-ZERO-POLITICS fact="true" status="spec/done">The materialized fork tree carries zero occurrences of Ukraine references in any language or script, zero political activism or banners, zero upstream sponsorship/funding banners, and no upstream Code of Conduct file.</RUNPM-ZERO-POLITICS></p>
+    <p><RUNPM-PURE-MIT-FORK fact="true" status="spec/done">The materialized fork tree contains zero non-OSI / noncompete subprojects (`pnpr/` under PolyForm Shield License 1.0.0 is pruned declaratively via `delta/removed.json` v2) and preserves the MIT licence and all upstream copyright holders alongside `Copyright (c) 2026 Oleg Chirukhin &lt;oleg@vibevm.org&gt;` in `LICENSE` and `pnpm/LICENSE`.</RUNPM-PURE-MIT-FORK></p>
+    <p><RUNPM-UPL-PATCHSET fact="true" status="spec/done">The patch-set repository `runpm-patch` is licensed under the Universal Permissive License (UPL), Version 1.0 (`LICENSE.md`), copyright `Oleg Chirukhin &lt;oleg@vibevm.org&gt;`.</RUNPM-UPL-PATCHSET></p>
+    <p><RUNPM-DROPIN-CLI fact="true" status="spec/done">The packaged distribution ships both `runpm` (`runpx`) and the compatibility `pnpm` (`pn`, `pnpx`, `pnx`) shims bound to the compiled native binary.</RUNPM-DROPIN-CLI></p>
+  </invariants>
+</spec>

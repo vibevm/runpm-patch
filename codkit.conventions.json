@@ -1,0 +1,20 @@
+{
+  "codkitConventionsExtension": 1,
+  "subsystems": [
+    "guard"
+  ],
+  "markerComment": {
+    ".rs": {
+      "open": "// codkit:",
+      "close": ""
+    },
+    ".toml": {
+      "open": "# codkit:",
+      "close": ""
+    },
+    ".cmd": {
+      "open": "@REM codkit:",
+      "close": ""
+    }
+  }
+}

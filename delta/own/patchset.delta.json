@@ -1,0 +1,42 @@
+{
+  "codkitOwnManifest": 2,
+  "units": [
+    {
+      "id": "CK-guard-001",
+      "layer": "own",
+      "type": "extend",
+      "category": "own",
+      "owner": "core",
+      "reason": "enforce zero political/sponsor content, zero PolyForm Shield pnpr remnants, MIT licensing, and runpm/pnpm shims",
+      "link": "none",
+      "cause": "none",
+      "pin": "v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+      "contractTests": [
+        "runpm.guard.no-non-osi-pnpr",
+        "runpm.guard.no-political-or-sponsor-files",
+        "runpm.guard.branding-and-shims"
+      ],
+      "roots": [
+        "test/"
+      ]
+    },
+    {
+      "id": "CK-pkg-020",
+      "layer": "own",
+      "type": "extend",
+      "category": "own",
+      "owner": "core",
+      "reason": "package native runpm release archives and publishable @vibevm/runpm npm packages with SHA256SUMS",
+      "link": "none",
+      "cause": "none",
+      "pin": "v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+      "contractTests": [
+        "runpm.guard.branding-and-shims"
+      ],
+      "roots": [
+        "scripts/"
+      ]
+    }
+  ],
+  "serviceOverrides": []
+}
