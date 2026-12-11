@@ -79,11 +79,29 @@ export function buildSyncPlan(config, options, baseDir = PATCHSET_ROOT) {
 export function runGitSync(tasks, runner = spawnSync) {
 	const results = [];
 	for (const task of tasks) {
-		const res = runner('git', task.args, { cwd: task.cwd, encoding: 'utf8' });
+		const isGitHubSsh = task.url.startsWith('git@github.com:');
+		const baseEnv = {
+			...process.env,
+			GIT_SSH_COMMAND: process.env.GIT_SSH_COMMAND ?? 'ssh -o BatchMode=yes -o ConnectTimeout=8'
+		};
+		let res = runner('git', task.args, { cwd: task.cwd, encoding: 'utf8', env: baseEnv });
+		let usedPort443 = false;
+		if (res.status !== 0 && isGitHubSsh && !process.env.GIT_SSH_COMMAND) {
+			const fallbackEnv = {
+				...process.env,
+				GIT_SSH_COMMAND: 'ssh -p 443 -o Hostname=ssh.github.com -o BatchMode=yes -o ConnectTimeout=10'
+			};
+			const retry = runner('git', task.args, { cwd: task.cwd, encoding: 'utf8', env: fallbackEnv });
+			if (retry.status === 0) {
+				res = retry;
+				usedPort443 = true;
+			}
+		}
 		results.push({
 			...task,
 			ok: res.status === 0,
 			status: res.status ?? 1,
+			usedPort443,
 			stdout: (res.stdout ?? '').trim(),
 			stderr: (res.stderr ?? '').trim()
 		});
