@@ -92,7 +92,7 @@ export function runGitSync(tasks, runner = spawnSync) {
 				GIT_SSH_COMMAND: 'ssh -p 443 -o Hostname=ssh.github.com -o BatchMode=yes -o ConnectTimeout=10'
 			};
 			const retry = runner('git', task.args, { cwd: task.cwd, encoding: 'utf8', env: fallbackEnv });
-			if (retry.status === 0) {
+			if (retry.status === 0 || !/timed out|Connection refused/i.test(retry.stderr ?? '')) {
 				res = retry;
 				usedPort443 = true;
 			}
