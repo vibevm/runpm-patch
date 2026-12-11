@@ -17,6 +17,21 @@
       ]
     },
     {
+      "id": "CK-build-007",
+      "target": "Cargo.lock",
+      "source": "delta/resources/files/Cargo.lock",
+      "type": "modify",
+      "category": "own",
+      "owner": "core",
+      "reason": "update workspace Cargo.lock after pruning pnpr crates and their dependencies",
+      "link": "none",
+      "cause": "none",
+      "pin": "v12.29.0@cff245c75d3edaa1f49a7bf036d6289e9848f7c9",
+      "contractTests": [
+        "runpm.guard.no-non-osi-pnpr"
+      ]
+    },
+    {
       "id": "CK-build-001",
       "target": "Cargo.toml",
       "source": "delta/resources/files/Cargo.toml",
