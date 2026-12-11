@@ -10,7 +10,7 @@
 # contract-tests: runpm.guard.branding-and-shims
 --- /dev/null
 +++ b/.github/workflows/release-runpm.yml
-@@ -0,0 +1,133 @@
+@@ -0,0 +1,140 @@
 +# codkit:begin CK-build-010
 +name: Release runpm
 +
@@ -21,7 +21,7 @@
 +  workflow_dispatch:
 +    inputs:
 +      tag:
-+        description: "Release tag to publish (for example v12.29.0)"
++        description: "Release tag to publish (for example v12.29.0-runpm.1)"
 +        required: true
 +        type: string
 +
@@ -77,7 +77,7 @@
 +
 +      - name: Build native runpm binary
 +        shell: bash
-+        run: cargo build --release --bin pnpm --target ${{ matrix.rust_target }}
++        run: cargo build --release --locked --bin pnpm --target ${{ matrix.rust_target }}
 +
 +      - name: Stage release archive
 +        shell: bash
@@ -92,18 +92,24 @@
 +          STAGE="release-stage/runpm-${VERSION}-${TARGET_LABEL}"
 +          mkdir -p "${STAGE}" dist-release
 +          BIN="target/${RUST_TARGET}/release/pnpm${EXE_EXT}"
-+          for name in runpm runpx pnpm pn pnpx pnx; do
-+            cp "${BIN}" "${STAGE}/${name}${EXE_EXT}"
-+            chmod +x "${STAGE}/${name}${EXE_EXT}" || true
-+          done
++          cp "${BIN}" "${STAGE}/runpm${EXE_EXT}"
 +          cp LICENSE "${STAGE}/LICENSE"
 +          cp README.md "${STAGE}/README.md"
 +          if [ -f pnpm/npm/pnpm/THIRD-PARTY-NOTICES.md ]; then
 +            cp pnpm/npm/pnpm/THIRD-PARTY-NOTICES.md "${STAGE}/THIRD-PARTY-NOTICES.md"
 +          fi
 +          if [ "${ARCHIVE_EXT}" = "zip" ]; then
++            printf "@\"%~dp0runpm.exe\" %%*\r\n" > "${STAGE}/pnpm.cmd"
++            printf "@\"%~dp0runpm.exe\" %%*\r\n" > "${STAGE}/pn.cmd"
++            printf "@\"%~dp0runpm.exe\" dlx %%*\r\n" > "${STAGE}/runpx.cmd"
++            printf "@\"%~dp0runpm.exe\" dlx %%*\r\n" > "${STAGE}/pnpx.cmd"
++            printf "@\"%~dp0runpm.exe\" dlx %%*\r\n" > "${STAGE}/pnx.cmd"
 +            powershell -NoProfile -Command "Compress-Archive -Path '${STAGE}\\*' -DestinationPath 'dist-release/runpm-${VERSION}-${TARGET_LABEL}.zip' -Force"
 +          else
++            chmod +x "${STAGE}/runpm"
++            for alias in runpx pnpm pn pnpx pnx; do
++              ln -sf runpm "${STAGE}/${alias}"
++            done
 +            tar -czf "dist-release/runpm-${VERSION}-${TARGET_LABEL}.tar.gz" -C release-stage "runpm-${VERSION}-${TARGET_LABEL}"
 +          fi
 +
@@ -135,12 +141,13 @@
 +      - name: Create or update GitHub Release
 +        env:
 +          GH_TOKEN: ${{ github.token }}
++          GH_REPO: ${{ github.repository }}
 +          RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
 +        run: |
 +          set -euo pipefail
-+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
-+            gh release upload "${RELEASE_TAG}" release-assets/* --clobber
++          if gh release view "${RELEASE_TAG}" --repo "${GH_REPO}" >/dev/null 2>&1; then
++            gh release upload "${RELEASE_TAG}" release-assets/* --repo "${GH_REPO}" --clobber
 +          else
-+            gh release create "${RELEASE_TAG}" release-assets/*               --title "runpm ${RELEASE_TAG}"               --notes "Ideology-safe, improved fork of pnpm (${RELEASE_TAG}). Includes runpm runner, pnpm compatibility shims, MIT LICENSE, and SHA256SUMS.txt."
++            gh release create "${RELEASE_TAG}" release-assets/*               --repo "${GH_REPO}"               --title "runpm ${RELEASE_TAG}"               --notes "Ideology-safe, improved fork of pnpm (${RELEASE_TAG}). Includes runpm runner, pnpm compatibility shims, MIT LICENSE, and SHA256SUMS.txt."
 +          fi
 +# codkit:end CK-build-010
